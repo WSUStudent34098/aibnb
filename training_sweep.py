@@ -8,7 +8,7 @@
 # overwritten
 
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from itertools import combinations
+from itertools import combinations, product
 import os
 import re
 import shutil
@@ -35,31 +35,39 @@ if not os.path.exists(clean_path):
 
 df = pd.read_csv(clean_path)
 
-# Every column except price can be a predictor, and every room type can
-# be the baseline. The baseline only matters when room type is one of
-# the predictors, so other predictor sets run once with no baseline.
-# Each of those runs is done both fitting price and fitting log(price)
+# Every column except price can be a predictor. For each categorical
+# column, every one of its values can be the baseline, set with the
+# train.py option named here. A baseline only matters when its column
+# is one of the predictors, so each predictor set runs with every
+# combination of baselines for the categorical columns it uses (and
+# once, with no baselines, if it uses none). Each of those runs is done
+# both fitting price and fitting log(price)
 columns = df.columns.drop("price").tolist()
-room_types = sorted(df["room_type"].unique())
+baseline_options = {
+	"room_type": "--room-type-baseline",
+	"neighbourhood_group": "--neighbourhood-group-baseline",
+}
+categories = {column: sorted(df[column].unique()) for column in baseline_options}
 
 configs = []
 for size in range(1, len(columns) + 1):
 	for predictors in combinations(columns, size):
-		baselines = room_types if "room_type" in predictors else [None]
-		for baseline in baselines:
+		used = [c for c in predictors if c in baseline_options]
+		for chosen in product(*(categories[c] for c in used)):
+			baselines = dict(zip(used, chosen))
 			for log_price in (False, True):
-				configs.append((predictors, baseline, log_price))
+				configs.append((predictors, baselines, log_price))
 
 # Matches the metric lines train.py prints, e.g. "Test RMSE: $312.96"
 metric_line = re.compile(r"Test (R2|RMSE|MAE):\s+\$?(\S+)")
 
-def run(predictors, baseline, log_price, seed):
+def run(predictors, baselines, log_price, seed):
 	"""Train with one configuration on one seed's split and return its test metrics"""
 	args = ["--predictors", *predictors, "--seed", str(seed)]
-	if baseline is not None:
-		args += ["--baseline", baseline]
-	if log_price:
-		args.append("--log-price")
+	for column, baseline in baselines.items():
+		args += [baseline_options[column], baseline]
+	# Always say which to fit, rather than relying on train.py's default
+	args.append("--log-price" if log_price else "--no-log-price")
 
 	with tempfile.TemporaryDirectory() as tmp:
 		# train.py reads and writes under data/, relative to where it runs
@@ -85,10 +93,11 @@ results = []
 with ThreadPoolExecutor(max_workers=os.cpu_count() or 1) as pool:
 	futures = {pool.submit(run, *r): r for r in runs}
 	for done, future in enumerate(as_completed(futures), 1):
-		predictors, baseline, log_price, _ = futures[future]
+		predictors, baselines, log_price, _ = futures[future]
 		results.append({
 			"predictors": " ".join(predictors),
-			"baseline": baseline or "-",
+			"room type baseline": baselines.get("room_type", "-"),
+			"neighbourhood group baseline": baselines.get("neighbourhood_group", "-"),
 			"log price": "yes" if log_price else "no",
 			**future.result(),
 		})
@@ -101,7 +110,10 @@ print("\n")
 # identical scores on every seed still tie
 table = (
 	pd.DataFrame(results)
-	.groupby(["predictors", "baseline", "log price"], as_index=False)[["R2", "RMSE", "MAE"]]
+	.groupby(
+		["predictors", "room type baseline", "neighbourhood group baseline", "log price"],
+		as_index=False,
+	)[["R2", "RMSE", "MAE"]]
 	.mean()
 	.round({"R2": 4, "RMSE": 2, "MAE": 2})
 )
@@ -119,7 +131,10 @@ table = table.sort_values(["avg rank", "R2"], ascending=[True, False])
 table.to_csv(
 	results_path,
 	index=False,
-	columns=["avg rank", "R2", "R2 rank", "RMSE", "RMSE rank", "MAE", "MAE rank", "log price", "baseline", "predictors"],
+	columns=[
+		"avg rank", "R2", "R2 rank", "RMSE", "RMSE rank", "MAE", "MAE rank",
+		"log price", "room type baseline", "neighbourhood group baseline", "predictors",
+	],
 )
 print(
 	f"Wrote {len(table)} configurations, metrics averaged over {len(seeds)} seeds "

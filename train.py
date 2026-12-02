@@ -12,24 +12,32 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 import skops.io as sio
 
-# Command-line options. The defaults reproduce the original model, so
-# harness.py, which runs this script with no arguments, is unaffected
+# Command-line options. The defaults give the model harness.py uses,
+# since it runs this script with no arguments
 parser = argparse.ArgumentParser(description="Train the listing price model")
 parser.add_argument(
 	"--predictors",
 	nargs="+",
-	default=["latitude", "longitude", "room_type", "minimum_nights", "number_of_reviews"],
+	default=["neighbourhood_group", "room_type", "minimum_nights", "number_of_reviews"],
 	help="columns used to predict price (default: %(default)s)",
 )
 parser.add_argument(
-	"--baseline",
+	"--room-type-baseline",
 	default="Entire home/apt",
 	help="room type the other room types are compared against (default: %(default)s)",
 )
 parser.add_argument(
+	"--neighbourhood-group-baseline",
+	default="Ballard",
+	help="neighbourhood group the other neighbourhood groups are compared against (default: %(default)s)",
+)
+# On by default, since fitting log(price) gave the lowest MAE in the
+# training sweep; --no-log-price fits price itself
+parser.add_argument(
 	"--log-price",
-	action="store_true",
-	help="fit on log(price) and convert predictions back to dollars (default: fit on price)",
+	action=argparse.BooleanOptionalAction,
+	default=True,
+	help="fit on log(price) and convert predictions back to dollars, or with --no-log-price fit on price",
 )
 parser.add_argument(
 	"--seed",
@@ -39,37 +47,59 @@ parser.add_argument(
 )
 args = parser.parse_args()
 
+# The categorical columns, each with its baseline: the category the
+# others are compared against. Every other column is numeric
+baselines = {
+	"room_type": args.room_type_baseline,
+	"neighbourhood_group": args.neighbourhood_group_baseline,
+}
+
 # Read the cleaned data produced by clean.py
 df = pd.read_csv("data/listings_clean.csv")
 
-# Hold out 20% for testing, stratified by room type so the rare
-# hotel and shared rooms land in both sets. The whole table is split,
-# so this works even when room type isn't one of the predictors
+# Check the baseline of each categorical predictor is one of its values,
+# since sklearn's own error for a misspelled one is hard to read
+for column, baseline in baselines.items():
+	values = sorted(df[column].unique())
+	if column in args.predictors and baseline not in values:
+		parser.error(f"{baseline!r} isn't a {column} value; choose one of: {', '.join(values)}")
+
+# Hold out 20% for testing, stratified by room type and neighbourhood
+# group together, so the rare ones of each (hotel and shared rooms,
+# Interbay) land in both sets. A combination with fewer than 5 listings
+# is too small to reliably put one in the test set, so it's stratified
+# with the rest of its room type instead: the shared rooms in Ballard,
+# Capitol Hill, Downtown and Other neighborhoods are split as one group.
+# The whole table is split, so this works whichever columns are predictors
+strata = df["room_type"] + " in " + df["neighbourhood_group"]
+strata = strata.where(strata.map(strata.value_counts()) >= 5, df["room_type"])
 train, test = train_test_split(
-	df, test_size=0.2, random_state=args.seed, stratify=df["room_type"]
+	df, test_size=0.2, random_state=args.seed, stratify=strata
 )
 
-# Make sure every room type has at least 2 rows in both sets
-room_types = df["room_type"].unique()
-for name, part in (("train", train), ("test", test)):
-	# reindex so a room type with no rows still shows up, as 0
-	counts = part["room_type"].value_counts().reindex(room_types, fill_value=0)
-	too_few = counts[counts < 2]
-	assert too_few.empty, f"room types with fewer than 2 {name} rows: {too_few.to_dict()}"
+# Make sure every room type and every neighbourhood group has at least
+# 2 rows in both sets
+for column in baselines:
+	categories = df[column].unique()
+	for name, part in (("train", train), ("test", test)):
+		# reindex so a category with no rows still shows up, as 0
+		counts = part[column].value_counts().reindex(categories, fill_value=0)
+		too_few = counts[counts < 2]
+		assert too_few.empty, f"{column} values with fewer than 2 {name} rows: {too_few.to_dict()}"
 
 # Separate the target (price) from the chosen predictors
 X_train, y_train = train[args.predictors], train["price"]
 X_test, y_test = test[args.predictors], test["price"]
 
-# Every predictor except room type is numeric
-numeric_columns = [c for c in args.predictors if c != "room_type"]
-
-# One-hot encode room type (if it's a predictor) and scale the numeric
-# columns. Dropping the baseline room type's column makes it the
-# reference the other room types are compared against
-transformers = []
-if "room_type" in args.predictors:
-	transformers.append(("encode", OneHotEncoder(drop=[args.baseline]), ["room_type"]))
+# One-hot encode each categorical predictor and scale the numeric ones.
+# Dropping a categorical predictor's baseline column makes the baseline
+# the reference the other categories are compared against
+transformers = [
+	(f"encode_{column}", OneHotEncoder(drop=[baselines[column]]), [column])
+	for column in args.predictors
+	if column in baselines
+]
+numeric_columns = [c for c in args.predictors if c not in baselines]
 transformers.append(("scale", StandardScaler(), numeric_columns))
 prep = ColumnTransformer(transformers)
 
