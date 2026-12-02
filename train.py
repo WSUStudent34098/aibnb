@@ -2,8 +2,9 @@
 
 import argparse
 
+import numpy as np
 import pandas as pd
-from sklearn.compose import ColumnTransformer
+from sklearn.compose import ColumnTransformer, TransformedTargetRegressor
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_absolute_error, r2_score, root_mean_squared_error
 from sklearn.model_selection import train_test_split
@@ -27,6 +28,11 @@ parser.add_argument(
 	"--baseline",
 	default="Entire home/apt",
 	help="room type the other room types are compared against (default: %(default)s)",
+)
+parser.add_argument(
+	"--log-price",
+	action="store_true",
+	help="fit on log(price) and convert predictions back to dollars (default: fit on price)",
 )
 args = parser.parse_args()
 
@@ -64,10 +70,16 @@ if "room_type" in args.predictors:
 transformers.append(("scale", StandardScaler(), numeric_columns))
 prep = ColumnTransformer(transformers)
 
+# With --log-price the regression fits log(price), and its predictions
+# are passed through exp, so the model still predicts prices in dollars
+regressor = LinearRegression()
+if args.log_price:
+	regressor = TransformedTargetRegressor(regressor=regressor, func=np.log, inverse_func=np.exp)
+
 # Preprocessing followed by linear regression
 model = Pipeline([
 	("prep", prep),
-	("model", LinearRegression()),
+	("model", regressor),
 ])
 
 # Train the model; the encoder and scaler learn only from the training rows

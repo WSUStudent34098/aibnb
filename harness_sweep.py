@@ -28,26 +28,29 @@ df = pd.read_csv(clean_path)
 
 # Every column except price can be a predictor, and every room type can
 # be the baseline. The baseline only matters when room type is one of
-# the predictors, so other predictor sets run once with no baseline
+# the predictors, so other predictor sets run once with no baseline.
+# Each of those runs is done both fitting price and fitting log(price)
 columns = df.columns.drop("price").tolist()
 room_types = sorted(df["room_type"].unique())
 
 configs = []
 for size in range(1, len(columns) + 1):
 	for predictors in combinations(columns, size):
-		if "room_type" in predictors:
-			configs += [(predictors, baseline) for baseline in room_types]
-		else:
-			configs.append((predictors, None))
+		baselines = room_types if "room_type" in predictors else [None]
+		for baseline in baselines:
+			for log_price in (False, True):
+				configs.append((predictors, baseline, log_price))
 
 # Matches the metric lines train.py prints, e.g. "Test RMSE: $312.96"
 metric_line = re.compile(r"Test (R2|RMSE|MAE):\s+\$?(\S+)")
 
-def run(predictors, baseline):
+def run(predictors, baseline, log_price):
 	"""Train with one configuration and return its test metrics"""
 	args = ["--predictors", *predictors]
 	if baseline is not None:
 		args += ["--baseline", baseline]
+	if log_price:
+		args.append("--log-price")
 
 	with tempfile.TemporaryDirectory() as tmp:
 		# train.py reads and writes under data/, relative to where it runs
@@ -71,10 +74,11 @@ results = []
 with ThreadPoolExecutor(max_workers=os.cpu_count() or 1) as pool:
 	futures = {pool.submit(run, *config): config for config in configs}
 	for done, future in enumerate(as_completed(futures), 1):
-		predictors, baseline = futures[future]
+		predictors, baseline, log_price = futures[future]
 		results.append({
 			"predictors": " ".join(predictors),
 			"baseline": baseline or "-",
+			"log price": "yes" if log_price else "no",
 			**future.result(),
 		})
 		print(f"\r{done}/{len(configs)} runs done", end="", flush=True)
@@ -95,7 +99,7 @@ table = table.sort_values(["avg rank", "R2"], ascending=[True, False])
 print(f"{len(table)} configurations, ranked by average rank across the three metrics:\n")
 print(table.to_string(
 	index=False,
-	columns=["avg rank", "R2", "R2 rank", "RMSE", "RMSE rank", "MAE", "MAE rank", "baseline", "predictors"],
+	columns=["avg rank", "R2", "R2 rank", "RMSE", "RMSE rank", "MAE", "MAE rank", "log price", "baseline", "predictors"],
 	formatters={
 		"avg rank": "{:.2f}".format,
 		"R2": "{:.4f}".format,
