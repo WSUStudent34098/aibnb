@@ -66,8 +66,8 @@ def run(predictors, baselines, log_price, seed):
 	args = ["--predictors", *predictors, "--seed", str(seed)]
 	for column, baseline in baselines.items():
 		args += [baseline_options[column], baseline]
-	if log_price:
-		args.append("--log-price")
+	# Always say which to fit, rather than relying on train.py's default
+	args.append("--log-price" if log_price else "--no-log-price")
 
 	with tempfile.TemporaryDirectory() as tmp:
 		# train.py reads and writes under data/, relative to where it runs

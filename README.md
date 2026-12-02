@@ -33,15 +33,15 @@ Each run of `train.py` trains one model. The training process loads from a pre-c
 | :--- | :--- | :--- |
 | `--predictors` | `neighbourhood_group room_type minimum_nights number_of_reviews` | Columns used to predict price |
 | `--room-type-baseline` | `"Entire home/apt"` | Room type the other room types are compared against. Ignored when room type isn't a predictor |
-| `--neighbourhood-group-baseline` | `"Downtown"` | Neighbourhood group the other neighbourhood groups are compared against. Ignored when neighbourhood group isn't a predictor |
-| `--log-price` | off | Fit log(price) instead of price |
+| `--neighbourhood-group-baseline` | `"Ballard"` | Neighbourhood group the other neighbourhood groups are compared against. Ignored when neighbourhood group isn't a predictor |
+| `--log-price` / `--no-log-price` | `--log-price` | Fit log(price), or with `--no-log-price` fit price itself |
 | `--seed` | `437` | Random seed for the train/test split |
 
 A baseline must be spelled exactly as in the data. Note that the column is `neighbourhood_group`, but one of its values is `"Other neighborhoods"`. If a baseline doesn't match, `train.py` lists the values it accepts.
 
 For example:
 ```
-python train.py --predictors room_type minimum_nights number_of_reviews --log-price
+python train.py --predictors room_type minimum_nights number_of_reviews --no-log-price
 python train.py --neighbourhood-group-baseline "Capitol Hill"
 ```
 ### Separate target from predictors  
@@ -49,9 +49,9 @@ The model targets price based on the predictor columns chosen with `--predictors
 ### Partition training and test data  
 80% of the data is for training and 20% is for testing, and the split is partitioned on room type and neighbourhood group together. This split was chosen such that the rarest room types and neighbourhood groups are guaranteed to have at least 2 elements in the test set, as the rarest room type (shared room) has only 10 entries in the clean dataset, and the rarest neighbourhood group (Interbay) only 11. A combination of room type and neighbourhood group with fewer than 5 listings is too small to partition on its own, so it's partitioned with the rest of its room type instead. This only happens to shared rooms, whose 10 listings are spread over four neighbourhood groups. Which listings land in each set depends on `--seed`: the same seed always gives the same split.
 ### Enumerate room type and neighbourhood group  
-When room type or neighbourhood group is a predictor, each of its values except the baseline is trained as a 0/1 indicator. The coefficients on them are the price adjustments for that room type or neighbourhood group compared to the baseline. The baselines are Entire home/apt and Downtown unless `--room-type-baseline` or `--neighbourhood-group-baseline` names another. Changing a baseline only changes what the coefficients are measured against, not the predictions: the training sweep gets identical scores for every baseline.  
+When room type or neighbourhood group is a predictor, each of its values except the baseline is trained as a 0/1 indicator. The coefficients on them are the price adjustments for that room type or neighbourhood group compared to the baseline. The baselines are Entire home/apt and Ballard unless `--room-type-baseline` or `--neighbourhood-group-baseline` names another. Changing a baseline only changes what the coefficients are measured against, not the predictions: the training sweep gets identical scores for every baseline.  
 ### Fit price or log(price)
-By default the model fits price directly. With `--log-price` it fits log(price) instead, so each predictor changes the price by a percentage rather than by a fixed dollar amount. Its predictions are converted back with exp, so it still predicts prices in dollars.
+By default the model fits log(price), so each predictor changes the price by a percentage rather than by a fixed dollar amount. Its predictions are converted back with exp, so it still predicts prices in dollars. This is the default because it gives the lowest MAE in the training sweep below. With `--no-log-price` it fits price directly instead.
 ### Train and score  
 The model is trained and scored on the test set, and three metrics are printed to the console: R2 (the share of price variation explained), and RMSE and MAE (typical error in dollars, with RMSE punishing big misses more). The training sweep below uses these metrics to compare training options.  
 ### Save the model to a file
@@ -76,12 +76,12 @@ The top four, listing each predictor set and fit once. The results file lists ea
 
 | Predictors | Fit | R2 | RMSE | MAE | Average rank |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| all four (the default model) | price | 0.0599 | $232.60 | $100.02 | 102.67 (best) |
-| all four | log(price) | 0.0475 | $234.53 | $91.53 | 142.33 |
+| all four | price | 0.0599 | $232.60 | $100.02 | 102.67 (best) |
+| all four (the default model) | log(price) | 0.0475 | $234.53 | $91.53 | 142.33 |
 | neighbourhood_group, room_type, number_of_reviews | price | 0.0567 | $232.83 | $101.10 | 176.67 |
 | room_type, minimum_nights, number_of_reviews | price | 0.0554 | $233.10 | $101.47 | 273.00 |
 
-- The default model, using all four predictors and fitting price, is the best configuration.
+- The default model uses all four predictors and fits log(price), because that gives the lowest MAE of any configuration. Fitting price instead ranks best overall, with the highest R2 and lowest RMSE.
 - Neighbourhood group helps a little: adding it to the other three predictors raises R2 from 0.0554 to 0.0599 and lowers MAE by about $1.45. On its own it explains almost none of the variation in price (R2 0.0053).
 - Fitting log(price) gives the lowest MAE, but a lower R2 and higher RMSE: it is closer on most listings, but misses by more on some.
 - Room type matters most. Every configuration that uses it ranks above every configuration that doesn't.

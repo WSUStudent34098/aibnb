@@ -28,13 +28,16 @@ parser.add_argument(
 )
 parser.add_argument(
 	"--neighbourhood-group-baseline",
-	default="Downtown",
+	default="Ballard",
 	help="neighbourhood group the other neighbourhood groups are compared against (default: %(default)s)",
 )
+# On by default, since fitting log(price) gave the lowest MAE in the
+# training sweep; --no-log-price fits price itself
 parser.add_argument(
 	"--log-price",
-	action="store_true",
-	help="fit on log(price) and convert predictions back to dollars (default: fit on price)",
+	action=argparse.BooleanOptionalAction,
+	default=True,
+	help="fit on log(price) and convert predictions back to dollars, or with --no-log-price fit on price",
 )
 parser.add_argument(
 	"--seed",
