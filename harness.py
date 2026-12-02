@@ -24,23 +24,43 @@ if not os.path.exists(modelPath):
 
 model = sio.load(modelPath, trusted=[])
 
-# Prompt user for and validate 5 input values
+# Prompt user for and validate 4 input values
 
-latitude = 0
-longitude = 0
+neighbourhoodGroup = ""
 roomType = ""
 minNights = 0
 numOfReviews = 0
 
-latitude = float(input("Latitude: "))
+neighbourhoodGroups = [
+    "Ballard",
+    "Beacon Hill",
+    "Capitol Hill",
+    "Cascade",
+    "Central Area",
+    "Delridge",
+    "Downtown",
+    "Interbay",
+    "Lake City",
+    "Magnolia",
+    "Northgate",
+    "Other neighborhoods",
+    "Queen Anne",
+    "Rainier Valley",
+    "Seward Park",
+    "University District",
+    "West Seattle",
+]
 
-while latitude < 47.4 or latitude > 47.8:
-    latitude = float(input("Input latitude between 47.4 and 47.8: "))
+print("Neighbourhood Groups:")
+for number, name in enumerate(neighbourhoodGroups, 1):
+    print(f"{number}. {name}")
 
-longitude = float(input("Longitude: "))
+neighbourhoodGroup = int(input(f"Neighbourhood Group (1-{len(neighbourhoodGroups)}): "))
 
-while longitude < -122.5 or longitude > -122.2:
-    longitude = float(input("Input longitude between -122.5 and -122.2: "))
+while neighbourhoodGroup < 1 or neighbourhoodGroup > len(neighbourhoodGroups):
+    neighbourhoodGroup = int(input(f"Input neighbourhood group between 1 and {len(neighbourhoodGroups)}: "))
+
+neighbourhoodGroup = neighbourhoodGroups[neighbourhoodGroup - 1]
 
 print("Room Types:")
 print("1. Entire home/apt")
@@ -75,8 +95,7 @@ while numOfReviews < 0:
 # Convert the inputs into a pandas DataFrame with the exact column names expected by the model
 
 listing = pd.DataFrame([{
-    "latitude": latitude,
-    "longitude": longitude,
+    "neighbourhood_group": neighbourhoodGroup,
     "room_type": roomType,
     "minimum_nights": minNights,
     "number_of_reviews": numOfReviews
