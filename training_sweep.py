@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 
-# Temporary harness: runs train.py with every combination of its options,
+# Temporary training sweep: runs train.py with every combination of its options,
 # each on several train/test splits, averages the three test metrics it
 # prints across the splits, ranks the configurations by those averages,
-# and writes them to data/sweep_results.csv. Each run happens in its own temporary
+# and writes them to data/training_sweep_results.csv. Each run happens in its own temporary
 # folder, so the saved model harness.py uses (data/model.skops) is never
 # overwritten
 
@@ -20,7 +20,7 @@ import pandas as pd
 
 train_path = os.path.abspath("train.py")
 clean_path = "data/listings_clean.csv"
-results_path = "data/sweep_results.csv"
+results_path = "data/training_sweep_results.csv"
 
 # Every configuration is run once per seed, each seed giving a different
 # train/test split, and its metrics are averaged over the runs. Then the
