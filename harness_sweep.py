@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 
-# Temporary harness: runs train.py with every combination of its options
-# and ranks the results by the three test metrics it prints. Each run
-# happens in its own temporary folder, so the saved model harness.py
-# uses (data/model.skops) is never overwritten
+# Temporary harness: runs train.py with every combination of its options,
+# ranks the results by the three test metrics it prints, and writes them
+# to data/sweep_results.csv. Each run happens in its own temporary
+# folder, so the saved model harness.py uses (data/model.skops) is never
+# overwritten
 
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from itertools import combinations
@@ -18,6 +19,7 @@ import pandas as pd
 
 train_path = os.path.abspath("train.py")
 clean_path = "data/listings_clean.csv"
+results_path = "data/sweep_results.csv"
 
 # Same as harness.py: make the cleaned data if it isn't there yet
 if not os.path.exists(clean_path):
@@ -93,17 +95,12 @@ table["RMSE rank"] = table["RMSE"].rank(method="min").astype(int)
 table["MAE rank"] = table["MAE"].rank(method="min").astype(int)
 
 # Overall order: the average of the three ranks, best first
-table["avg rank"] = table[["R2 rank", "RMSE rank", "MAE rank"]].mean(axis=1)
+table["avg rank"] = table[["R2 rank", "RMSE rank", "MAE rank"]].mean(axis=1).round(2)
 table = table.sort_values(["avg rank", "R2"], ascending=[True, False])
 
-print(f"{len(table)} configurations, ranked by average rank across the three metrics:\n")
-print(table.to_string(
+table.to_csv(
+	results_path,
 	index=False,
 	columns=["avg rank", "R2", "R2 rank", "RMSE", "RMSE rank", "MAE", "MAE rank", "log price", "baseline", "predictors"],
-	formatters={
-		"avg rank": "{:.2f}".format,
-		"R2": "{:.4f}".format,
-		"RMSE": "${:.2f}".format,
-		"MAE": "${:.2f}".format,
-	},
-))
+)
+print(f"Wrote {len(table)} configurations, ranked by average rank, to {results_path}")
