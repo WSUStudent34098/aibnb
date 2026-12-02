@@ -12,9 +12,6 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 import skops.io as sio
 
-# Fixed seed so every run produces the same split
-SEED = 437
-
 # Command-line options. The defaults reproduce the original model, so
 # harness.py, which runs this script with no arguments, is unaffected
 parser = argparse.ArgumentParser(description="Train the listing price model")
@@ -34,6 +31,12 @@ parser.add_argument(
 	action="store_true",
 	help="fit on log(price) and convert predictions back to dollars (default: fit on price)",
 )
+parser.add_argument(
+	"--seed",
+	type=int,
+	default=437,
+	help="random seed for the train/test split; the same seed gives the same split (default: %(default)s)",
+)
 args = parser.parse_args()
 
 # Read the cleaned data produced by clean.py
@@ -43,7 +46,7 @@ df = pd.read_csv("data/listings_clean.csv")
 # hotel and shared rooms land in both sets. The whole table is split,
 # so this works even when room type isn't one of the predictors
 train, test = train_test_split(
-	df, test_size=0.2, random_state=SEED, stratify=df["room_type"]
+	df, test_size=0.2, random_state=args.seed, stratify=df["room_type"]
 )
 
 # Make sure every room type has at least 2 rows in both sets
