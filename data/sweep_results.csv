@@ -1,159 +1,159 @@
 avg rank,R2,R2 rank,RMSE,RMSE rank,MAE,MAE rank,log price,baseline,predictors
-25.0,0.0331,1,312.96,1,104.48,73,no,Entire home/apt,latitude room_type minimum_nights number_of_reviews
-25.0,0.0331,1,312.96,1,104.48,73,no,Hotel room,latitude room_type minimum_nights number_of_reviews
-25.0,0.0331,1,312.96,1,104.48,73,no,Private room,latitude room_type minimum_nights number_of_reviews
-25.0,0.0331,1,312.96,1,104.48,73,no,Shared room,latitude room_type minimum_nights number_of_reviews
-27.67,0.033,5,312.96,1,104.49,77,no,Entire home/apt,latitude longitude room_type minimum_nights number_of_reviews
-27.67,0.033,5,312.96,1,104.49,77,no,Hotel room,latitude longitude room_type minimum_nights number_of_reviews
-27.67,0.033,5,312.96,1,104.49,77,no,Private room,latitude longitude room_type minimum_nights number_of_reviews
-27.67,0.033,5,312.96,1,104.49,77,no,Shared room,latitude longitude room_type minimum_nights number_of_reviews
-27.67,0.0328,9,313.0,9,104.39,65,no,Entire home/apt,room_type minimum_nights number_of_reviews
-27.67,0.0328,9,313.0,9,104.39,65,no,Hotel room,room_type minimum_nights number_of_reviews
-27.67,0.0328,9,313.0,9,104.39,65,no,Shared room,room_type minimum_nights number_of_reviews
-27.67,0.0328,9,313.0,9,104.39,65,no,Private room,room_type minimum_nights number_of_reviews
-31.67,0.0327,13,313.01,13,104.4,69,no,Entire home/apt,longitude room_type minimum_nights number_of_reviews
-31.67,0.0327,13,313.01,13,104.4,69,no,Hotel room,longitude room_type minimum_nights number_of_reviews
-31.67,0.0327,13,313.01,13,104.4,69,no,Private room,longitude room_type minimum_nights number_of_reviews
-31.67,0.0327,13,313.01,13,104.4,69,no,Shared room,longitude room_type minimum_nights number_of_reviews
-39.67,0.0327,13,313.01,13,105.61,93,no,Entire home/apt,latitude room_type number_of_reviews
-39.67,0.0327,13,313.01,13,105.61,93,no,Hotel room,latitude room_type number_of_reviews
-39.67,0.0327,13,313.01,13,105.61,93,no,Private room,latitude room_type number_of_reviews
-39.67,0.0327,13,313.01,13,105.61,93,no,Shared room,latitude room_type number_of_reviews
-39.67,0.0327,13,313.01,13,105.61,93,no,Entire home/apt,latitude longitude room_type number_of_reviews
-39.67,0.0327,13,313.01,13,105.61,93,no,Hotel room,latitude longitude room_type number_of_reviews
-39.67,0.0327,13,313.01,13,105.61,93,no,Private room,latitude longitude room_type number_of_reviews
-39.67,0.0327,13,313.01,13,105.61,93,no,Shared room,latitude longitude room_type number_of_reviews
-43.67,0.0116,65,316.41,65,97.38,1,yes,Entire home/apt,latitude room_type minimum_nights number_of_reviews
-43.67,0.0116,65,316.41,65,97.38,1,yes,Hotel room,latitude room_type minimum_nights number_of_reviews
-43.67,0.0116,65,316.41,65,97.38,1,yes,Private room,latitude room_type minimum_nights number_of_reviews
-43.67,0.0116,65,316.41,65,97.38,1,yes,Shared room,latitude room_type minimum_nights number_of_reviews
-43.67,0.0116,65,316.41,65,97.38,1,yes,Entire home/apt,latitude longitude room_type minimum_nights number_of_reviews
-43.67,0.0116,65,316.41,65,97.38,1,yes,Hotel room,latitude longitude room_type minimum_nights number_of_reviews
-43.67,0.0116,65,316.41,65,97.38,1,yes,Private room,latitude longitude room_type minimum_nights number_of_reviews
-43.67,0.0116,65,316.41,65,97.38,1,yes,Shared room,latitude longitude room_type minimum_nights number_of_reviews
-45.0,0.0325,25,313.05,25,105.47,85,no,Hotel room,room_type number_of_reviews
-45.0,0.0325,25,313.05,25,105.47,85,no,Private room,room_type number_of_reviews
-45.0,0.0325,25,313.05,25,105.47,85,no,Entire home/apt,room_type number_of_reviews
-45.0,0.0325,25,313.05,25,105.47,85,no,Shared room,room_type number_of_reviews
-45.0,0.0325,25,313.05,25,105.47,85,no,Entire home/apt,longitude room_type number_of_reviews
-45.0,0.0325,25,313.05,25,105.47,85,no,Hotel room,longitude room_type number_of_reviews
-45.0,0.0325,25,313.05,25,105.47,85,no,Private room,longitude room_type number_of_reviews
-45.0,0.0325,25,313.05,25,105.47,85,no,Shared room,longitude room_type number_of_reviews
-49.0,0.0115,73,316.42,73,97.38,1,yes,Entire home/apt,room_type minimum_nights number_of_reviews
-49.0,0.0115,73,316.42,73,97.38,1,yes,Hotel room,room_type minimum_nights number_of_reviews
-49.0,0.0115,73,316.42,73,97.38,1,yes,Private room,room_type minimum_nights number_of_reviews
-49.0,0.0115,73,316.42,73,97.38,1,yes,Shared room,room_type minimum_nights number_of_reviews
-49.0,0.0115,73,316.42,73,97.38,1,yes,Entire home/apt,longitude room_type minimum_nights number_of_reviews
-49.0,0.0115,73,316.42,73,97.38,1,yes,Hotel room,longitude room_type minimum_nights number_of_reviews
-49.0,0.0115,73,316.42,73,97.38,1,yes,Private room,longitude room_type minimum_nights number_of_reviews
-49.0,0.0115,73,316.42,73,97.38,1,yes,Shared room,longitude room_type minimum_nights number_of_reviews
-64.33,0.0243,41,314.37,41,106.0,111,no,Entire home/apt,latitude room_type minimum_nights
-64.33,0.0243,41,314.37,41,106.0,111,no,Hotel room,latitude room_type minimum_nights
-64.33,0.0243,41,314.37,41,106.0,111,no,Private room,latitude room_type minimum_nights
-64.33,0.0243,41,314.37,41,106.0,111,no,Shared room,latitude room_type minimum_nights
-65.0,0.0244,33,314.35,33,106.67,129,no,Hotel room,latitude room_type
-65.0,0.0244,33,314.35,33,106.67,129,no,Private room,latitude room_type
-65.0,0.0244,33,314.35,33,106.67,129,no,Entire home/apt,latitude room_type
-65.0,0.0244,33,314.35,33,106.67,129,no,Shared room,latitude room_type
-66.33,0.0244,33,314.35,33,106.72,133,no,Entire home/apt,latitude longitude room_type
-66.33,0.0244,33,314.35,33,106.72,133,no,Hotel room,latitude longitude room_type
-66.33,0.0244,33,314.35,33,106.72,133,no,Shared room,latitude longitude room_type
-66.33,0.0244,33,314.35,33,106.72,133,no,Private room,latitude longitude room_type
-66.33,0.01,81,316.66,81,99.78,37,yes,Entire home/apt,longitude room_type number_of_reviews
-66.33,0.01,81,316.66,81,99.78,37,yes,Hotel room,longitude room_type number_of_reviews
-66.33,0.01,81,316.66,81,99.78,37,yes,Private room,longitude room_type number_of_reviews
-66.33,0.01,81,316.66,81,99.78,37,yes,Shared room,longitude room_type number_of_reviews
-67.67,0.01,81,316.66,81,99.79,41,yes,Entire home/apt,room_type number_of_reviews
-67.67,0.01,81,316.66,81,99.79,41,yes,Hotel room,room_type number_of_reviews
-67.67,0.01,81,316.66,81,99.79,41,yes,Shared room,room_type number_of_reviews
-67.67,0.01,81,316.66,81,99.79,41,yes,Private room,room_type number_of_reviews
-68.33,0.0242,45,314.38,45,106.02,115,no,Entire home/apt,latitude longitude room_type minimum_nights
-68.33,0.0242,45,314.38,45,106.02,115,no,Hotel room,latitude longitude room_type minimum_nights
-68.33,0.0242,45,314.38,45,106.02,115,no,Private room,latitude longitude room_type minimum_nights
-68.33,0.0242,45,314.38,45,106.02,115,no,Shared room,latitude longitude room_type minimum_nights
-70.33,0.0099,89,316.68,89,99.76,33,yes,Entire home/apt,latitude longitude room_type number_of_reviews
-70.33,0.0099,89,316.68,89,99.76,33,yes,Hotel room,latitude longitude room_type number_of_reviews
-70.33,0.0099,89,316.68,89,99.76,33,yes,Private room,latitude longitude room_type number_of_reviews
-70.33,0.0099,89,316.68,89,99.76,33,yes,Shared room,latitude longitude room_type number_of_reviews
-71.67,0.0242,45,314.39,49,106.6,121,no,Entire home/apt,room_type
-71.67,0.0242,45,314.39,49,106.6,121,no,Hotel room,room_type
-71.67,0.0242,45,314.39,49,106.6,121,no,Private room,room_type
-71.67,0.0242,45,314.39,49,106.6,121,no,Shared room,room_type
-71.67,0.024,57,314.42,57,105.94,101,no,Entire home/apt,room_type minimum_nights
-71.67,0.024,57,314.42,57,105.94,101,no,Hotel room,room_type minimum_nights
-71.67,0.024,57,314.42,57,105.94,101,no,Private room,room_type minimum_nights
-71.67,0.024,57,314.42,57,105.94,101,no,Shared room,room_type minimum_nights
-71.67,0.024,57,314.42,57,105.94,101,no,Entire home/apt,longitude room_type minimum_nights
-71.67,0.024,57,314.42,57,105.94,101,no,Hotel room,longitude room_type minimum_nights
-71.67,0.024,57,314.42,57,105.94,101,no,Private room,longitude room_type minimum_nights
-71.67,0.024,57,314.42,57,105.94,101,no,Shared room,longitude room_type minimum_nights
-73.0,0.0099,89,316.68,89,99.79,41,yes,Entire home/apt,latitude room_type number_of_reviews
-73.0,0.0099,89,316.68,89,99.79,41,yes,Private room,latitude room_type number_of_reviews
-73.0,0.0099,89,316.68,89,99.79,41,yes,Hotel room,latitude room_type number_of_reviews
-73.0,0.0099,89,316.68,89,99.79,41,yes,Shared room,latitude room_type number_of_reviews
-77.0,0.0241,53,314.4,53,106.63,125,no,Entire home/apt,longitude room_type
-77.0,0.0241,53,314.4,53,106.63,125,no,Private room,longitude room_type
-77.0,0.0241,53,314.4,53,106.63,125,no,Hotel room,longitude room_type
-77.0,0.0241,53,314.4,53,106.63,125,no,Shared room,longitude room_type
-86.33,0.0036,121,317.69,121,98.91,17,yes,Entire home/apt,longitude room_type minimum_nights
-86.33,0.0036,121,317.69,121,98.91,17,yes,Hotel room,longitude room_type minimum_nights
-86.33,0.0036,121,317.69,121,98.91,17,yes,Private room,longitude room_type minimum_nights
-86.33,0.0036,121,317.69,121,98.91,17,yes,Shared room,longitude room_type minimum_nights
-86.33,0.0036,121,317.69,121,98.91,17,yes,Hotel room,latitude longitude room_type minimum_nights
-86.33,0.0036,121,317.69,121,98.91,17,yes,Entire home/apt,latitude longitude room_type minimum_nights
-86.33,0.0036,121,317.69,121,98.91,17,yes,Private room,latitude longitude room_type minimum_nights
-86.33,0.0036,121,317.69,121,98.91,17,yes,Shared room,latitude longitude room_type minimum_nights
-89.0,0.0041,105,317.61,105,100.54,57,yes,Shared room,room_type
-89.0,0.0041,105,317.61,105,100.54,57,yes,Private room,room_type
-89.0,0.0041,105,317.61,105,100.54,57,yes,Entire home/apt,room_type
-89.0,0.0041,105,317.61,105,100.54,57,yes,Hotel room,room_type
-89.0,0.0041,105,317.61,105,100.54,57,yes,Entire home/apt,longitude room_type
-89.0,0.0041,105,317.61,105,100.54,57,yes,Hotel room,longitude room_type
-89.0,0.0041,105,317.61,105,100.54,57,yes,Private room,longitude room_type
-89.0,0.0041,105,317.61,105,100.54,57,yes,Shared room,longitude room_type
-91.67,0.004,113,317.62,113,100.53,49,yes,Entire home/apt,latitude room_type
-91.67,0.004,113,317.62,113,100.53,49,yes,Private room,latitude room_type
-91.67,0.004,113,317.62,113,100.53,49,yes,Shared room,latitude room_type
-91.67,0.004,113,317.62,113,100.53,49,yes,Hotel room,latitude room_type
-91.67,0.004,113,317.62,113,100.53,49,yes,Entire home/apt,latitude longitude room_type
-91.67,0.004,113,317.62,113,100.53,49,yes,Hotel room,latitude longitude room_type
-91.67,0.004,113,317.62,113,100.53,49,yes,Private room,latitude longitude room_type
-91.67,0.004,113,317.62,113,100.53,49,yes,Shared room,latitude longitude room_type
-91.67,0.0035,129,317.7,129,98.91,17,yes,Entire home/apt,room_type minimum_nights
-91.67,0.0035,129,317.7,129,98.91,17,yes,Hotel room,room_type minimum_nights
-91.67,0.0035,129,317.7,129,98.91,17,yes,Private room,room_type minimum_nights
-91.67,0.0035,129,317.7,129,98.91,17,yes,Shared room,room_type minimum_nights
-91.67,0.0035,129,317.7,129,98.91,17,yes,Entire home/apt,latitude room_type minimum_nights
-91.67,0.0035,129,317.7,129,98.91,17,yes,Hotel room,latitude room_type minimum_nights
-91.67,0.0035,129,317.7,129,98.91,17,yes,Private room,latitude room_type minimum_nights
-91.67,0.0035,129,317.7,129,98.91,17,yes,Shared room,latitude room_type minimum_nights
-112.67,0.0065,97,317.23,97,111.64,144,no,-,latitude longitude minimum_nights number_of_reviews
-113.67,0.0063,98,317.26,98,111.66,145,no,-,longitude minimum_nights number_of_reviews
-114.67,0.0062,99,317.27,99,111.75,146,no,-,latitude minimum_nights number_of_reviews
-115.67,0.0059,100,317.31,100,111.77,147,no,-,minimum_nights number_of_reviews
-116.67,0.0056,101,317.36,101,113.04,148,no,-,latitude longitude number_of_reviews
-117.33,0.0055,102,317.38,102,113.04,148,no,-,longitude number_of_reviews
-119.67,0.0054,103,317.41,103,113.22,153,no,-,latitude number_of_reviews
-119.67,0.0051,104,317.44,104,113.21,151,no,-,number_of_reviews
-123.0,-0.0206,144,321.52,144,105.11,81,yes,-,longitude minimum_nights number_of_reviews
-123.67,-0.0209,145,321.57,145,105.11,81,yes,-,latitude longitude minimum_nights number_of_reviews
-125.0,-0.021,146,321.58,146,105.35,83,yes,-,minimum_nights number_of_reviews
-126.0,-0.0211,147,321.61,147,105.36,84,yes,-,latitude minimum_nights number_of_reviews
-137.67,-0.026,152,322.37,152,105.97,109,yes,-,longitude minimum_nights
-139.0,-0.0263,154,322.41,154,105.97,109,yes,-,latitude longitude minimum_nights
-141.67,-0.0008,137,318.39,137,113.21,151,no,-,latitude longitude minimum_nights
-141.67,-0.0261,153,322.39,153,106.17,119,yes,-,minimum_nights
-143.0,-0.001,139,318.42,140,113.2,150,no,-,longitude minimum_nights
-143.0,-0.0263,154,322.42,155,106.18,120,yes,-,latitude minimum_nights
-144.33,-0.0009,138,318.4,138,114.14,157,no,-,latitude longitude
-144.33,-0.001,139,318.41,139,113.29,155,no,-,latitude minimum_nights
-144.33,-0.0233,148,321.95,148,107.36,137,yes,-,longitude number_of_reviews
-145.0,-0.001,139,318.42,140,114.13,156,no,-,longitude
-145.67,-0.0237,149,322.02,149,107.65,139,yes,-,number_of_reviews
-145.67,-0.0238,150,322.02,149,107.4,138,yes,-,latitude longitude number_of_reviews
-146.67,-0.0012,143,318.45,143,113.27,154,no,-,minimum_nights
-147.33,-0.0011,142,318.43,142,114.22,158,no,-,latitude
-147.33,-0.0241,151,322.07,151,107.68,140,yes,-,latitude number_of_reviews
-151.0,-0.0265,156,322.45,156,107.71,141,yes,-,longitude
-152.0,-0.0269,157,322.51,157,107.77,142,yes,-,latitude longitude
-153.0,-0.027,158,322.53,158,108.0,143,yes,-,latitude
+27.33,0.0805,1,186.38,1,99.24,80,no,Entire home/apt,room_type minimum_nights number_of_reviews
+27.33,0.0805,1,186.38,1,99.24,80,no,Hotel room,room_type minimum_nights number_of_reviews
+27.33,0.0805,1,186.38,1,99.24,80,no,Private room,room_type minimum_nights number_of_reviews
+27.33,0.0805,1,186.38,1,99.24,80,no,Shared room,room_type minimum_nights number_of_reviews
+32.67,0.0803,5,186.4,5,99.34,88,no,Entire home/apt,latitude room_type minimum_nights number_of_reviews
+32.67,0.0803,5,186.4,5,99.34,88,no,Hotel room,latitude room_type minimum_nights number_of_reviews
+32.67,0.0803,5,186.4,5,99.34,88,no,Private room,latitude room_type minimum_nights number_of_reviews
+32.67,0.0803,5,186.4,5,99.34,88,no,Shared room,latitude room_type minimum_nights number_of_reviews
+34.0,0.0799,9,186.43,9,99.27,84,no,Entire home/apt,longitude room_type minimum_nights number_of_reviews
+34.0,0.0799,9,186.43,9,99.27,84,no,Hotel room,longitude room_type minimum_nights number_of_reviews
+34.0,0.0799,9,186.43,9,99.27,84,no,Private room,longitude room_type minimum_nights number_of_reviews
+34.0,0.0799,9,186.43,9,99.27,84,no,Shared room,longitude room_type minimum_nights number_of_reviews
+38.0,0.0799,9,186.44,13,99.36,92,no,Entire home/apt,latitude longitude room_type minimum_nights number_of_reviews
+38.0,0.0799,9,186.44,13,99.36,92,no,Hotel room,latitude longitude room_type minimum_nights number_of_reviews
+38.0,0.0799,9,186.44,13,99.36,92,no,Private room,latitude longitude room_type minimum_nights number_of_reviews
+38.0,0.0799,9,186.44,13,99.36,92,no,Shared room,latitude longitude room_type minimum_nights number_of_reviews
+43.67,0.0575,65,188.75,65,88.91,1,yes,Entire home/apt,room_type minimum_nights number_of_reviews
+43.67,0.0575,65,188.75,65,88.91,1,yes,Hotel room,room_type minimum_nights number_of_reviews
+43.67,0.0575,65,188.75,65,88.91,1,yes,Private room,room_type minimum_nights number_of_reviews
+43.67,0.0575,65,188.75,65,88.91,1,yes,Shared room,room_type minimum_nights number_of_reviews
+46.33,0.0575,65,188.75,65,88.94,9,yes,Entire home/apt,latitude room_type minimum_nights number_of_reviews
+46.33,0.0575,65,188.75,65,88.94,9,yes,Hotel room,latitude room_type minimum_nights number_of_reviews
+46.33,0.0575,65,188.75,65,88.94,9,yes,Private room,latitude room_type minimum_nights number_of_reviews
+46.33,0.0575,65,188.75,65,88.94,9,yes,Shared room,latitude room_type minimum_nights number_of_reviews
+48.67,0.0783,17,186.53,17,100.08,112,no,Entire home/apt,room_type number_of_reviews
+48.67,0.0783,17,186.53,17,100.08,112,no,Hotel room,room_type number_of_reviews
+48.67,0.0783,17,186.53,17,100.08,112,no,Private room,room_type number_of_reviews
+48.67,0.0783,17,186.53,17,100.08,112,no,Shared room,room_type number_of_reviews
+50.33,0.0571,73,188.78,73,88.93,5,yes,Entire home/apt,longitude room_type minimum_nights number_of_reviews
+50.33,0.0571,73,188.78,73,88.93,5,yes,Hotel room,longitude room_type minimum_nights number_of_reviews
+50.33,0.0571,73,188.78,73,88.93,5,yes,Private room,longitude room_type minimum_nights number_of_reviews
+50.33,0.0571,73,188.78,73,88.93,5,yes,Shared room,longitude room_type minimum_nights number_of_reviews
+53.0,0.0571,73,188.78,73,88.96,13,yes,Entire home/apt,latitude longitude room_type minimum_nights number_of_reviews
+53.0,0.0571,73,188.78,73,88.96,13,yes,Hotel room,latitude longitude room_type minimum_nights number_of_reviews
+53.0,0.0571,73,188.78,73,88.96,13,yes,Private room,latitude longitude room_type minimum_nights number_of_reviews
+53.0,0.0571,73,188.78,73,88.96,13,yes,Shared room,latitude longitude room_type minimum_nights number_of_reviews
+54.0,0.078,21,186.55,21,100.2,120,no,Entire home/apt,latitude room_type number_of_reviews
+54.0,0.078,21,186.55,21,100.2,120,no,Hotel room,latitude room_type number_of_reviews
+54.0,0.078,21,186.55,21,100.2,120,no,Private room,latitude room_type number_of_reviews
+54.0,0.078,21,186.55,21,100.2,120,no,Shared room,latitude room_type number_of_reviews
+55.33,0.0777,25,186.58,25,100.12,116,no,Entire home/apt,longitude room_type number_of_reviews
+55.33,0.0777,25,186.58,25,100.12,116,no,Hotel room,longitude room_type number_of_reviews
+55.33,0.0777,25,186.58,25,100.12,116,no,Private room,longitude room_type number_of_reviews
+55.33,0.0777,25,186.58,25,100.12,116,no,Shared room,longitude room_type number_of_reviews
+56.67,0.0665,33,187.75,41,99.77,96,no,Entire home/apt,room_type minimum_nights
+56.67,0.0665,33,187.75,41,99.77,96,no,Hotel room,room_type minimum_nights
+56.67,0.0665,33,187.75,41,99.77,96,no,Private room,room_type minimum_nights
+56.67,0.0665,33,187.75,41,99.77,96,no,Shared room,room_type minimum_nights
+60.67,0.0776,29,186.59,29,100.22,124,no,Entire home/apt,latitude longitude room_type number_of_reviews
+60.67,0.0776,29,186.59,29,100.22,124,no,Hotel room,latitude longitude room_type number_of_reviews
+60.67,0.0776,29,186.59,29,100.22,124,no,Private room,latitude longitude room_type number_of_reviews
+60.67,0.0776,29,186.59,29,100.22,124,no,Shared room,latitude longitude room_type number_of_reviews
+64.67,0.0665,33,187.71,33,100.23,128,no,Entire home/apt,room_type
+64.67,0.0665,33,187.71,33,100.23,128,no,Hotel room,room_type
+64.67,0.0665,33,187.71,33,100.23,128,no,Private room,room_type
+64.67,0.0665,33,187.71,33,100.23,128,no,Shared room,room_type
+65.0,0.0484,81,189.53,81,90.8,33,yes,Entire home/apt,room_type number_of_reviews
+65.0,0.0484,81,189.53,81,90.8,33,yes,Hotel room,room_type number_of_reviews
+65.0,0.0484,81,189.53,81,90.8,33,yes,Private room,room_type number_of_reviews
+65.0,0.0484,81,189.53,81,90.8,33,yes,Shared room,room_type number_of_reviews
+66.0,0.0663,41,187.77,53,99.88,104,no,Entire home/apt,latitude room_type minimum_nights
+66.0,0.0663,41,187.77,53,99.88,104,no,Hotel room,latitude room_type minimum_nights
+66.0,0.0663,41,187.77,53,99.88,104,no,Private room,latitude room_type minimum_nights
+66.0,0.0663,41,187.77,53,99.88,104,no,Shared room,latitude room_type minimum_nights
+68.67,0.0661,49,187.79,57,99.78,100,no,Entire home/apt,longitude room_type minimum_nights
+68.67,0.0661,49,187.79,57,99.78,100,no,Hotel room,longitude room_type minimum_nights
+68.67,0.0661,49,187.79,57,99.78,100,no,Private room,longitude room_type minimum_nights
+68.67,0.0661,49,187.79,57,99.78,100,no,Shared room,longitude room_type minimum_nights
+69.0,0.0483,85,189.54,85,90.81,37,yes,Entire home/apt,latitude room_type number_of_reviews
+69.0,0.0483,85,189.54,85,90.81,37,yes,Hotel room,latitude room_type number_of_reviews
+69.0,0.0483,85,189.54,85,90.81,37,yes,Private room,latitude room_type number_of_reviews
+69.0,0.0483,85,189.54,85,90.81,37,yes,Shared room,latitude room_type number_of_reviews
+70.33,0.0412,97,190.33,97,90.09,17,yes,Entire home/apt,room_type minimum_nights
+70.33,0.0412,97,190.33,97,90.09,17,yes,Hotel room,room_type minimum_nights
+70.33,0.0412,97,190.33,97,90.09,17,yes,Private room,room_type minimum_nights
+70.33,0.0412,97,190.33,97,90.09,17,yes,Shared room,room_type minimum_nights
+72.67,0.0662,45,187.73,37,100.36,136,no,Entire home/apt,latitude room_type
+72.67,0.0662,45,187.73,37,100.36,136,no,Hotel room,latitude room_type
+72.67,0.0662,45,187.73,37,100.36,136,no,Private room,latitude room_type
+72.67,0.0662,45,187.73,37,100.36,136,no,Shared room,latitude room_type
+72.67,0.066,53,187.79,57,99.89,108,no,Entire home/apt,latitude longitude room_type minimum_nights
+72.67,0.066,53,187.79,57,99.89,108,no,Hotel room,latitude longitude room_type minimum_nights
+72.67,0.066,53,187.79,57,99.89,108,no,Private room,latitude longitude room_type minimum_nights
+72.67,0.066,53,187.79,57,99.89,108,no,Shared room,latitude longitude room_type minimum_nights
+73.0,0.048,89,189.57,89,90.82,41,yes,Entire home/apt,longitude room_type number_of_reviews
+73.0,0.048,89,189.57,89,90.82,41,yes,Hotel room,longitude room_type number_of_reviews
+73.0,0.048,89,189.57,89,90.82,41,yes,Private room,longitude room_type number_of_reviews
+73.0,0.048,89,189.57,89,90.82,41,yes,Shared room,longitude room_type number_of_reviews
+73.0,0.0411,101,190.33,97,90.12,21,yes,Entire home/apt,latitude room_type minimum_nights
+73.0,0.0411,101,190.33,97,90.12,21,yes,Hotel room,latitude room_type minimum_nights
+73.0,0.0411,101,190.33,97,90.12,21,yes,Private room,latitude room_type minimum_nights
+73.0,0.0411,101,190.33,97,90.12,21,yes,Shared room,latitude room_type minimum_nights
+75.33,0.066,53,187.75,41,100.27,132,no,Entire home/apt,longitude room_type
+75.33,0.066,53,187.75,41,100.27,132,no,Hotel room,longitude room_type
+75.33,0.066,53,187.75,41,100.27,132,no,Private room,longitude room_type
+75.33,0.066,53,187.75,41,100.27,132,no,Shared room,longitude room_type
+75.67,0.0479,93,189.58,93,90.82,41,yes,Entire home/apt,latitude longitude room_type number_of_reviews
+75.67,0.0479,93,189.58,93,90.82,41,yes,Hotel room,latitude longitude room_type number_of_reviews
+75.67,0.0479,93,189.58,93,90.82,41,yes,Private room,latitude longitude room_type number_of_reviews
+75.67,0.0479,93,189.58,93,90.82,41,yes,Shared room,latitude longitude room_type number_of_reviews
+77.0,0.0408,105,190.35,105,90.12,21,yes,Entire home/apt,longitude room_type minimum_nights
+77.0,0.0408,105,190.35,105,90.12,21,yes,Hotel room,longitude room_type minimum_nights
+77.0,0.0408,105,190.35,105,90.12,21,yes,Private room,longitude room_type minimum_nights
+77.0,0.0408,105,190.35,105,90.12,21,yes,Shared room,longitude room_type minimum_nights
+81.0,0.0408,105,190.36,109,90.14,29,yes,Entire home/apt,latitude longitude room_type minimum_nights
+81.0,0.0408,105,190.36,109,90.14,29,yes,Hotel room,latitude longitude room_type minimum_nights
+81.0,0.0408,105,190.36,109,90.14,29,yes,Private room,latitude longitude room_type minimum_nights
+81.0,0.0408,105,190.36,109,90.14,29,yes,Shared room,latitude longitude room_type minimum_nights
+83.33,0.0659,61,187.76,49,100.4,140,no,Entire home/apt,latitude longitude room_type
+83.33,0.0659,61,187.76,49,100.4,140,no,Hotel room,latitude longitude room_type
+83.33,0.0659,61,187.76,49,100.4,140,no,Private room,latitude longitude room_type
+83.33,0.0659,61,187.76,49,100.4,140,no,Shared room,latitude longitude room_type
+91.67,0.0369,113,190.65,113,91.45,49,yes,Entire home/apt,room_type
+91.67,0.0369,113,190.65,113,91.45,49,yes,Hotel room,room_type
+91.67,0.0369,113,190.65,113,91.45,49,yes,Private room,room_type
+91.67,0.0369,113,190.65,113,91.45,49,yes,Shared room,room_type
+95.67,0.0368,117,190.66,117,91.46,53,yes,Entire home/apt,latitude room_type
+95.67,0.0368,117,190.66,117,91.46,53,yes,Hotel room,latitude room_type
+95.67,0.0368,117,190.66,117,91.46,53,yes,Private room,latitude room_type
+95.67,0.0368,117,190.66,117,91.46,53,yes,Shared room,latitude room_type
+99.67,0.0365,121,190.69,121,91.48,57,yes,Entire home/apt,longitude room_type
+99.67,0.0365,121,190.69,121,91.48,57,yes,Hotel room,longitude room_type
+99.67,0.0365,121,190.69,121,91.48,57,yes,Private room,longitude room_type
+99.67,0.0365,121,190.69,121,91.48,57,yes,Shared room,longitude room_type
+101.0,0.0364,125,190.69,121,91.48,57,yes,Entire home/apt,latitude longitude room_type
+101.0,0.0364,125,190.69,121,91.48,57,yes,Hotel room,latitude longitude room_type
+101.0,0.0364,125,190.69,121,91.48,57,yes,Private room,latitude longitude room_type
+101.0,0.0364,125,190.69,121,91.48,57,yes,Shared room,latitude longitude room_type
+118.33,-0.0207,145,196.12,144,96.32,66,yes,-,longitude minimum_nights number_of_reviews
+118.67,-0.0206,144,196.13,145,96.43,67,yes,-,minimum_nights number_of_reviews
+119.0,-0.0208,146,196.14,146,96.31,65,yes,-,latitude longitude minimum_nights number_of_reviews
+120.0,-0.0208,146,196.14,146,96.44,68,yes,-,latitude minimum_nights number_of_reviews
+122.33,-0.0312,148,197.12,148,97.19,71,yes,-,minimum_nights
+123.0,-0.0314,149,197.12,148,97.2,72,yes,-,latitude minimum_nights
+123.33,-0.0316,150,197.14,150,97.13,70,yes,-,longitude minimum_nights
+123.67,-0.0318,151,197.15,151,97.12,69,yes,-,latitude longitude minimum_nights
+126.0,-0.0349,152,197.35,152,98.6,74,yes,-,longitude number_of_reviews
+126.67,-0.0351,154,197.37,153,98.57,73,yes,-,latitude longitude number_of_reviews
+127.33,-0.035,153,197.37,153,98.73,76,yes,-,number_of_reviews
+128.0,-0.0351,154,197.39,155,98.72,75,yes,-,latitude number_of_reviews
+130.33,-0.0408,156,197.91,156,99.06,79,yes,-,latitude
+130.33,-0.0409,157,197.91,156,98.97,78,yes,-,longitude
+131.0,-0.0411,158,197.93,158,98.94,77,yes,-,latitude longitude
+134.0,0.0112,129,193.05,129,106.48,144,no,-,minimum_nights number_of_reviews
+135.33,0.0109,130,193.08,130,106.54,146,no,-,latitude minimum_nights number_of_reviews
+135.33,0.0106,131,193.1,131,106.48,144,no,-,longitude minimum_nights number_of_reviews
+136.67,0.0104,132,193.11,132,106.54,146,no,-,latitude longitude minimum_nights number_of_reviews
+139.67,0.0064,133,193.42,133,107.56,153,no,-,number_of_reviews
+140.67,0.0059,135,193.46,135,107.54,152,no,-,longitude number_of_reviews
+140.67,0.0006,137,194.05,137,107.11,148,no,-,minimum_nights
+141.0,0.0061,134,193.45,134,107.62,155,no,-,latitude number_of_reviews
+142.0,0.0057,136,193.47,136,107.6,154,no,-,latitude longitude number_of_reviews
+142.0,0.0002,138,194.08,138,107.2,150,no,-,latitude minimum_nights
+142.33,-0.0002,139,194.12,139,107.15,149,no,-,longitude minimum_nights
+143.67,-0.0005,140,194.14,140,107.23,151,no,-,latitude longitude minimum_nights
+146.33,-0.0018,141,194.22,141,107.94,157,no,-,latitude
+146.67,-0.0023,142,194.25,142,107.89,156,no,-,longitude
+148.0,-0.0025,143,194.27,143,107.96,158,no,-,latitude longitude
